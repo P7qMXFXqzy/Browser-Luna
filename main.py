@@ -17,6 +17,7 @@ from browser_window import MyBrowser
 # Disable Chromium GPU acceleration
 os.environ["QTWEBENGINE_CHROMIUM_FLAGS"] = "--disable-gpu"
 
+#teste de novo commit
 
 if __name__ == "__main__":
 
