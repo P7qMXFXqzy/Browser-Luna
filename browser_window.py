@@ -11,8 +11,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QToolButton,
     QMenu,
-    QSlider,
-    QTabWidget
+    QSlider
 )
 
 from PySide6.QtGui import QAction
@@ -24,11 +23,6 @@ from PySide6.QtWebEngineWidgets import QWebEngineView
 import adblock
 import helpers
 import sys
-import os
-
-
-# Disable Chromium GPU acceleration
-os.environ["QTWEBENGINE_CHROMIUM_FLAGS"] = "--disable-gpu"
 
 
 class WindowDragHandle(QFrame):
@@ -36,16 +30,8 @@ class WindowDragHandle(QFrame):
     def __init__(self, parent=None):
         super().__init__(parent)
 
-        self.setFixedWidth(26)
-        self.setCursor(Qt.CursorShape.SizeAllCursor)
+        helpers.prepare_drag_handle(self)
 
-        self.setStyleSheet("""
-            QFrame {
-                background: rgb(20, 20, 20);
-                border: 1px solid red;
-                border-radius: 5px;
-            }
-        """)
 
         self.drag_position = None
 
@@ -54,7 +40,6 @@ class WindowDragHandle(QFrame):
         label = QLabel("⋮\n⋮\n⋮")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         label.setStyleSheet("color: red; border: none;")
-
         layout.addWidget(label)
 
     def mousePressEvent(self, event):

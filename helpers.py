@@ -106,3 +106,17 @@ def create_tabs_bar(close_tab_function, change_tabs_function):
         change_tabs_function
     )
     return new_tab_bar
+
+def prepare_drag_handle(parent_object):
+    parent_object.parent
+
+    parent_object.setFixedWidth(26)
+    parent_object.setCursor(Qt.CursorShape.SizeAllCursor)
+
+    parent_object.setStyleSheet("""
+        QFrame {
+            background: rgb(20, 20, 20);
+            border: 1px solid red;
+            border-radius: 5px;
+        }
+    """)
